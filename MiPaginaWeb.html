@@ -186,7 +186,7 @@
       margin: 1rem 0;
     }
 
-    .inicio-card:hover, .section-card:hover, .regresar-card:hover, .volver-inicio-inicio-card:hover {
+    .inicio-card:hover, .section-card:hover, .regresar-card:hover, .volver-inicio-card:hover {
       background: rgba(52, 152, 219, 0.2);
       transform: scale(1.05);
     }
@@ -312,30 +312,6 @@
       margin-bottom: 1rem;
     }
 
-    .proyecto input[type="file"] {
-      margin: 1rem 0;
-      color: #fff;
-      font-size: 1rem;
-      border: 2px solid #000;
-      border-radius: 8px;
-      padding: 0.5rem;
-      background: transparent;
-      width: 100%;
-    }
-
-    .proyecto input[type="file"]::-webkit-file-upload-button {
-      background: rgba(52, 152, 219, 0.2);
-      color: #fff;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .proyecto input[type="file"]::-webkit-file-upload-button:hover {
-      background: rgba(52, 152, 219, 0.4);
-    }
-
     .proyecto .file-info {
       margin: 0.5rem 0;
       font-size: 1rem;
@@ -349,7 +325,7 @@
       display: none;
     }
 
-    .proyecto .view-code-btn {
+    .proyecto .load-from-folder-btn, .proyecto .view-code-btn {
       margin-top: 1rem;
       padding: 0.5rem 1rem;
       background: rgba(52, 152, 219, 0.3);
@@ -360,6 +336,16 @@
       cursor: pointer;
       transition: all 0.3s ease;
       display: none;
+      width: 100%;
+    }
+
+    .proyecto .load-from-folder-btn {
+      background: rgba(46, 204, 113, 0.3);
+      margin-top: 0.5rem;
+    }
+
+    .proyecto .load-from-folder-btn:hover {
+      background: rgba(46, 204, 113, 0.5);
     }
 
     .proyecto .view-code-btn.visible {
@@ -525,49 +511,49 @@
         <div class="proyecto">
           <h3>Proyecto 1</h3>
           <img src="https://via.placeholder.com/300x200" alt="Proyecto 1">
-          <input type="file" accept=".cpp,.h,.c,.py,.js,.java,.html" onchange="uploadFile(this, 1)">
           <p class="file-info">Archivo: <span id="file-name-1">Ninguno</span></p>
           <p class="file-name" id="display-name-1"></p>
+          <button class="load-from-folder-btn" id="load-btn-1" onclick="loadFromFolder(1)">Cargar desde carpeta</button>
           <button class="view-code-btn" id="view-btn-1" onclick="openModal(1)">Ver código</button>
         </div>
         <div class="proyecto">
           <h3>Proyecto 2</h3>
           <img src="https://via.placeholder.com/300x200" alt="Proyecto 2">
-          <input type="file" accept=".cpp,.h,.c,.py,.js,.java,.html" onchange="uploadFile(this, 2)">
           <p class="file-info">Archivo: <span id="file-name-2">Ninguno</span></p>
           <p class="file-name" id="display-name-2"></p>
+          <button class="load-from-folder-btn" id="load-btn-2" onclick="loadFromFolder(2)">Cargar desde carpeta</button>
           <button class="view-code-btn" id="view-btn-2" onclick="openModal(2)">Ver código</button>
         </div>
         <div class="proyecto">
           <h3>Proyecto 3</h3>
           <img src="https://via.placeholder.com/300x200" alt="Proyecto 3">
-          <input type="file" accept=".cpp,.h,.c,.py,.js,.java,.html" onchange="uploadFile(this, 3)">
           <p class="file-info">Archivo: <span id="file-name-3">Ninguno</span></p>
           <p class="file-name" id="display-name-3"></p>
+          <button class="load-from-folder-btn" id="load-btn-3" onclick="loadFromFolder(3)">Cargar desde carpeta</button>
           <button class="view-code-btn" id="view-btn-3" onclick="openModal(3)">Ver código</button>
         </div>
         <div class="proyecto">
           <h3>Proyecto 4</h3>
           <img src="https://via.placeholder.com/300x200" alt="Proyecto 4">
-          <input type="file" accept=".cpp,.h,.c,.py,.js,.java,.html" onchange="uploadFile(this, 4)">
           <p class="file-info">Archivo: <span id="file-name-4">Ninguno</span></p>
           <p class="file-name" id="display-name-4"></p>
+          <button class="load-from-folder-btn" id="load-btn-4" onclick="loadFromFolder(4)">Cargar desde carpeta</button>
           <button class="view-code-btn" id="view-btn-4" onclick="openModal(4)">Ver código</button>
         </div>
         <div class="proyecto">
           <h3>Proyecto 5</h3>
           <img src="https://via.placeholder.com/300x200" alt="Proyecto 5">
-          <input type="file" accept=".cpp,.h,.c,.py,.js,.java,.html" onchange="uploadFile(this, 5)">
           <p class="file-info">Archivo: <span id="file-name-5">Ninguno</span></p>
           <p class="file-name" id="display-name-5"></p>
+          <button class="load-from-folder-btn" id="load-btn-5" onclick="loadFromFolder(5)">Cargar desde carpeta</button>
           <button class="view-code-btn" id="view-btn-5" onclick="openModal(5)">Ver código</button>
         </div>
         <div class="proyecto">
           <h3>Proyecto 6</h3>
           <img src="https://via.placeholder.com/300x200" alt="Proyecto 6">
-          <input type="file" accept=".cpp,.h,.c,.py,.js,.java,.html" onchange="uploadFile(this, 6)">
           <p class="file-info">Archivo: <span id="file-name-6">Ninguno</span></p>
           <p class="file-name" id="display-name-6"></p>
+          <button class="load-from-folder-btn" id="load-btn-6" onclick="loadFromFolder(6)">Cargar desde carpeta</button>
           <button class="view-code-btn" id="view-btn-6" onclick="openModal(6)">Ver código</button>
         </div>
       </div>
@@ -610,7 +596,6 @@
   <script>
     // Extensiones permitidas
     const allowedExtensions = ['.cpp', '.h', '.c', '.py', '.js', '.java', '.html'];
-    let fileUploaded = false;
 
     // Cargar archivos guardados al iniciar
     window.addEventListener('load', () => {
@@ -618,12 +603,8 @@
         const saved = localStorage.getItem(`project-${i}`);
         if (saved) {
           const data = JSON.parse(saved);
-          document.getElementById(`file-name-${i}`).textContent = data.name;
-          fileUploaded = true;
+          updateProjectUI(i, data.name);
         }
-      }
-      if (fileUploaded) {
-        activateCodeViewMode();
       }
       const container = document.querySelector('#inicio .content-container');
       if (container) {
@@ -635,52 +616,56 @@
       }
     });
 
-    // Activar modo "solo nombre + ver código"
-    function activateCodeViewMode() {
-      document.querySelectorAll('.proyecto').forEach(proyecto => {
-        const id = proyecto.querySelector('input[type="file"]').getAttribute('onchange').match(/\d+/)[0];
-        const saved = localStorage.getItem(`project-${id}`);
-        const fileName = saved ? JSON.parse(saved).name : 'Archivo no disponible';
+    // Actualizar UI del proyecto
+    function updateProjectUI(projectId, fileName) {
+      const proyecto = document.querySelector(`#load-btn-${projectId}`).closest('.proyecto');
 
-        // Ocultar input y "Archivo: ..."
-        proyecto.querySelector('input[type="file"]').style.display = 'none';
-        proyecto.querySelector('.file-info').style.display = 'none';
+      // Ocultar "Archivo: Ninguno" y botón de cargar
+      proyecto.querySelector('.file-info').style.display = 'none';
+      proyecto.querySelector('.load-from-folder-btn').style.display = 'none';
 
-        // Mostrar nombre del archivo
-        const displayName = proyecto.querySelector(`#display-name-${id}`);
-        displayName.textContent = fileName;
-        displayName.style.display = 'block';
+      // Mostrar solo el nombre del archivo
+      const displayName = proyecto.querySelector(`#display-name-${projectId}`);
+      displayName.textContent = fileName;
+      displayName.style.display = 'block';
 
-        // Mostrar botón Ver código
-        const viewBtn = proyecto.querySelector(`#view-btn-${id}`);
-        viewBtn.classList.add('visible');
-      });
-
-      // Ocultar "Volver a Inicio", mantener "Regresar"
-      const volverInicio = document.querySelector('.volver-inicio-card');
-      if (volverInicio) volverInicio.classList.remove('visible');
+      // Mostrar botón "Ver código"
+      const viewBtn = proyecto.querySelector(`#view-btn-${projectId}`);
+      viewBtn.classList.add('visible');
     }
 
-    // Subir archivo
-    function uploadFile(input, projectId) {
-      const file = input.files[0];
-      if (!file) return;
+    // Cargar archivo desde carpeta
+    async function loadFromFolder(projectId) {
+      if (!('showOpenFilePicker' in window)) {
+        alert('Tu navegador no soporta esta función. Usa Chrome/Edge actualizado.');
+        return;
+      }
 
-      const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
-      
-      if (allowedExtensions.includes(fileExtension)) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const content = e.target.result;
+      try {
+        const [fileHandle] = await window.showOpenFilePicker({
+          types: [{
+            description: 'Archivos de código',
+            accept: { 'text/*': allowedExtensions }
+          }],
+          multiple: false
+        });
+
+        const file = await fileHandle.getFile();
+        const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+
+        if (allowedExtensions.includes(fileExtension)) {
+          const content = await file.text();
           const data = { name: file.name, content: content };
           localStorage.setItem(`project-${projectId}`, JSON.stringify(data));
-          fileUploaded = true;
-          activateCodeViewMode();
-        };
-        reader.readAsText(file);
-      } else {
-        alert(`Por favor, selecciona un archivo con una de estas extensiones:\n${allowedExtensions.join(', ')}`);
-        input.value = '';
+          updateProjectUI(projectId, file.name);
+        } else {
+          alert(`Por favor, selecciona un archivo con una de estas extensiones:\n${allowedExtensions.join(', ')}`);
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          console.error(err);
+          alert('Error al cargar el archivo.');
+        }
       }
     }
 
@@ -816,8 +801,8 @@
         volverInicioCard.classList.remove('visible');
         regresarCard.classList.remove('visible');
         // Restaurar estado inicial
-        document.querySelectorAll('.proyecto input[type="file"]').forEach(el => el.style.display = 'block');
         document.querySelectorAll('.proyecto .file-info').forEach(el => el.style.display = 'block');
+        document.querySelectorAll('.proyecto .load-from-folder-btn').forEach(btn => btn.style.display = 'block');
         document.querySelectorAll('.proyecto .file-name').forEach(el => el.style.display = 'none');
         document.querySelectorAll('.view-code-btn').forEach(btn => btn.classList.remove('visible'));
         const container = document.querySelector('#inicio .content-container');
